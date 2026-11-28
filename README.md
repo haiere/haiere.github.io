@@ -24,7 +24,6 @@
   <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5" />
   <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS3" />
   <img src="https://img.shields.io/badge/JavaScript-ES2020-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/GSAP-3.12.5-88CE02?style=flat-square&logoColor=white" alt="GSAP 3.12.5" />
   <img src="https://img.shields.io/badge/No_build_step-4B0082?style=flat-square" alt="No build step" />
   <img src="https://img.shields.io/badge/PWA-installable-5A0FC8?style=flat-square" alt="PWA" />
   <img src="https://img.shields.io/badge/a11y-WCAG_2.x-4B0082?style=flat-square" alt="Accessibility" />
@@ -55,13 +54,15 @@
 
 ## Overview
 
+Hajir is a professional Claude Vibecoder.
+
 **Hajir Muhaajir** builds a personal hub of browser tools, AI chatbots, mini games, and original music. The whole site is static: plain HTML, CSS, and JavaScript with no build step and no npm dependencies.
 
 It includes:
 
 - **Beat Tools**, a filterable directory of eight free browser tools.
 - **AI & Bots**, two chatbots (Raia and Kirana) that connect to the provider you choose.
-- **Mini Games**, four games that run in the browser.
+- **Mini Games**, four games that run in the browser. Browse them all at [hajir.is-a.dev/gm](https://hajir.is-a.dev/gm).
 - **Signature Music**, an embedded player and usage guide.
 - **Bilingual UI** in English and Indonesian, with a global search (`Ctrl + K` or `Cmd + K`).
 - **Installable PWA**, with a manifest, screenshots, and shortcuts.
@@ -92,17 +93,17 @@ Each card opens the tool in a new tab and has a **How to Use** button. For most 
 
 | # | Name | Link | What it does |
 |:---:|---|---|---|
-| `01` | **Raia** | [`/raia-ai/`](https://hajir.is-a.dev/raia-ai/) | A chatbot for conversations, ideas, and everyday workflows. |
+| `01` | **Raia** | [`/raia-ai`](https://hajir.is-a.dev/raia-ai) | A chatbot for conversations, ideas, and everyday workflows. |
 | `02` | **Kirana** | [`/kirana`](https://hajir.is-a.dev/kirana) | A warm companion for creative chats and daily ideas. |
 
 ### Mini Games
 
 | # | Game | Link | Type | Status |
 |:---:|---|---|---|---|
-| `01` | **Chess** | [`/chess`](https://hajir.is-a.dev/chess) | Classic board | Demo |
+| `01` | **Chess** | [`/chess`](https://hajir.is-a.dev/chess) | Classic board | Stable |
 | `02` | **Loveyou** | [`/loveyou`](https://hajir.is-a.dev/loveyou) | Interactive | Stable |
-| `03` | **Orbit Weaver** | [`/game/orbit-weaver.html`](https://hajir.is-a.dev/game/orbit-weaver.html) | Arcade | Demo |
-| `04` | **Starfall** | [`/game/starfall.html`](https://hajir.is-a.dev/game/starfall.html) | Arcade | Demo |
+| `03` | **Orbit Weaver** | [`/gm/games/orbit-weaver`](https://hajir.is-a.dev/gm/games/orbit-weaver) | Arcade | Stable |
+| `04` | **Starfall** | [`/gm/games/starfall`](https://hajir.is-a.dev/gm/games/starfall) | Arcade | Stable |
 
 ## Motion and performance
 
@@ -120,8 +121,7 @@ The site adjusts its effects to the device. The tier is decided by an inline scr
 
 **Motion rules in the shipped code:**
 
-- Reveal animations run only at 768px and wider, and only when reduced motion is not requested. Items rise 14 px over 0.45 s with a 0.07 s stagger between siblings in the same group. They use GSAP ScrollTrigger and animate only `transform` and `opacity`. Each item reveals once.
-- If GSAP does not load, reveals fall back to an `IntersectionObserver` and a 280 ms CSS transition.
+- Reveal animations run only at 768px and wider, and only when reduced motion is not requested. Items rise 16 px over 0.56 s using a CSS transition. Reveals use a single `IntersectionObserver` and animate only `transform` and `opacity`. Each item reveals once.
 - Hero and About animations pause while their section is off-screen.
 - With `prefers-reduced-motion`, the sky and ticker freeze, meteors stop, click ripples stop, smooth scrolling is turned off, and stat counters show their final value at once.
 - Scroll work goes through `requestAnimationFrame`.
@@ -151,7 +151,6 @@ To test a tier, change the attribute and reload. The attribute is recalculated o
 ## Tech stack
 
 - HTML5, CSS3, and vanilla JavaScript (ES2020)
-- [GSAP 3.12.5](https://gsap.com) with the ScrollTrigger plugin, loaded from cdnjs, for scroll reveals
 - [marked](https://marked.js.org), loaded from jsDelivr, to render tool documentation in the modal
 - [Tailwind CSS](https://tailwindcss.com) play script, loaded from its CDN, for utility classes used in the markup
 - Google Fonts: Sora, Inter, and JetBrains Mono
@@ -287,7 +286,7 @@ The DOM order matches the visual order, the keyboard order, and the accessibilit
 
 **The aurora does not show.** Check that `aurora.css` and `aurora.js` load and that `#aurora-bg`, `.spotlight`, and `#fx` exist. The aurora is turned off on the `eco` tier. Run `document.documentElement.getAttribute('data-perf')` to check.
 
-**Sections appear without animation.** This is expected on screens narrower than 768px, with reduced motion turned on, or when GSAP does not load. In the last case, the fallback observer still reveals sections.
+**Sections appear without animation.** This is expected on screens narrower than 768px, with reduced motion turned on, or when JavaScript is disabled.
 
 **The site is slow on mobile.** Check the active tier. If a low-end device is on `premium`, make sure the inline script in `<head>` runs before the stylesheets.
 
@@ -326,7 +325,7 @@ This project is licensed under the MIT License. See [LICENSE](./LICENSE) for the
 
 Copyright (c) 2026 Hajir Muhaajir.
 
-Third-party libraries, fonts, services, and icons remain under their own licenses. GSAP is not covered by this license. Check GreenSock's license terms before reusing it.
+Third-party libraries, fonts, services, and icons remain under their own licenses.
 
 ## Author
 
@@ -338,7 +337,7 @@ Developed by **Hajir Muhaajir**.
   <a href="https://x.com/haierehere"><img src="https://img.shields.io/badge/X-@haierehere-000000?style=flat-square&logo=x&logoColor=white" alt="X" /></a>
   <a href="https://instagram.com/muhaajirere"><img src="https://img.shields.io/badge/Instagram-muhaajirere-E4405F?style=flat-square&logo=instagram&logoColor=white" alt="Instagram" /></a>
   <a href="https://youtube.com/@hajirstein"><img src="https://img.shields.io/badge/YouTube-@hajirstein-FF0000?style=flat-square&logo=youtube&logoColor=white" alt="YouTube" /></a>
-  <a href="https://soundcloud.com/haiere"><img src="https://img.shields.io/badge/SoundCloud-haiere-FF5500?style=flat-square&logo=soundcloud&logoColor=white" alt="SoundCloud" /></a>
+  <a href="https://soundcloud.com/Muhaajir"><img src="https://img.shields.io/badge/SoundCloud-haiere-FF5500?style=flat-square&logo=soundcloud&logoColor=white" alt="SoundCloud" /></a>
   <a href="https://t.me/reregera"><img src="https://img.shields.io/badge/Telegram-@reregera-229ED9?style=flat-square&logo=telegram&logoColor=white" alt="Telegram" /></a>
 </p>
 

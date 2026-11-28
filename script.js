@@ -70,26 +70,26 @@ function whenTailwindReady(cb) {
      URLs, categories, and icons here only.
      ========================================================== */
   const SITE_TOOLS = [
-    { name: 'HajirSync', url: 'https://hajirsync.haiere.workers.dev/', repo: 'hajirsync', category: 'music', status: 'stable', catKey: 'cat_lrc', descKey: 'tool1_desc', catIcon: 'ic24', titleIcon: 'ic07' },
-    { name: 'Raia Vault', url: 'https://raia-vault.haiere.workers.dev/', repo: 'raia-vault', category: 'security', status: 'stable', catKey: 'cat_password', descKey: 'tool2_desc', catIcon: 'ic13', titleIcon: 'ic13' },
-    { name: 'Raia Scrub', url: 'https://raia-scrub.haiere.workers.dev/', repo: 'raia-scrub', category: 'security', status: 'stable', catKey: 'cat_metadata', descKey: 'tool3_desc', catIcon: 'ic25', titleIcon: 'ic25' },
-    { name: 'Raia Delta', url: 'https://raia-delta.haiere.workers.dev/', repo: 'raia-delta', category: 'developer', status: 'stable', catKey: 'cat_text', descKey: 'tool4_desc', catIcon: 'ic15', titleIcon: 'ic15' },
-    { name: 'Raia Minify', url: 'https://raiaminify.haiere.workers.dev/', repo: 'raiaminify', category: 'developer', status: 'stable', catKey: 'cat_dev_tool', descKey: 'tool5_desc', catIcon: 'ic15', titleIcon: 'ic41' },
-    { name: 'RaiaSpace', url: 'https://raiaspace.haiere.workers.dev/', repo: 'raiaspace', category: 'web', status: 'demo', catKey: 'cat_search', descKey: 'tool6_desc', catIcon: 'ic14', titleIcon: 'ic14', guideUrl: 'https://github.com/haiere/raiaspace' },
+    { name: 'HajirSync', url: 'https://hajir.is-a.dev/hajirsync', repo: 'hajirsync', category: 'music', status: 'stable', catKey: 'cat_lrc', descKey: 'tool1_desc', catIcon: 'ic24', titleIcon: 'ic07' },
+    { name: 'Raia Vault', url: 'https://hajir.is-a.dev/raia-vault', repo: 'raia-vault', category: 'security', status: 'stable', catKey: 'cat_password', descKey: 'tool2_desc', catIcon: 'ic13', titleIcon: 'ic13' },
+    { name: 'Raia Scrub', url: 'https://hajir.is-a.dev/raia-scrub', repo: 'raia-scrub', category: 'security', status: 'stable', catKey: 'cat_metadata', descKey: 'tool3_desc', catIcon: 'ic25', titleIcon: 'ic25' },
+    { name: 'Raia Delta', url: 'https://hajir.is-a.dev/raia-delta', repo: 'raia-delta', category: 'developer', status: 'stable', catKey: 'cat_text', descKey: 'tool4_desc', catIcon: 'ic15', titleIcon: 'ic15' },
+    { name: 'Raia Minify', url: 'https://hajir.is-a.dev/raiaminify', repo: 'raiaminify', category: 'developer', status: 'stable', catKey: 'cat_dev_tool', descKey: 'tool5_desc', catIcon: 'ic15', titleIcon: 'ic41' },
+    { name: 'RaiaSpace', url: 'https://hajir.is-a.dev/raiaspace', repo: 'raiaspace', category: 'web', status: 'demo', catKey: 'cat_search', descKey: 'tool6_desc', catIcon: 'ic14', titleIcon: 'ic14', guideUrl: 'https://github.com/haiere/raiaspace' },
     { name: 'Calc', url: 'https://hajir.is-a.dev/calc', repo: 'calc', category: 'web', status: 'stable', catKey: 'cat_calc', descKey: 'tool7_desc', catIcon: 'ic27', titleIcon: 'ic28' },
-    { name: 'QRe', url: 'https://hajir.is-a.dev/qre/', repo: 'qre', category: 'web', status: 'stable', catKey: 'cat_qr', descKey: 'tool8_desc', catIcon: 'qre-logo', titleIcon: 'qre-logo' },
+    { name: 'QRe', url: 'https://hajir.is-a.dev/qre', repo: 'qre', category: 'web', status: 'stable', catKey: 'cat_qr', descKey: 'tool8_desc', catIcon: 'qre-logo', titleIcon: 'qre-logo' },
   ];
 
   const SITE_BOTS = [
-    { name: 'Raia', url: 'https://hajir.is-a.dev/raia-ai/', status: 'stable', catKey: 'cat_ai_bot', descKey: 'ai_raia_desc', thumbClass: 'raia', icon: 'raia' },
+    { name: 'Raia', url: 'https://hajir.is-a.dev/raia-ai', status: 'stable', catKey: 'cat_ai_bot', descKey: 'ai_raia_desc', thumbClass: 'raia', icon: 'raia' },
     { name: 'Kirana', url: 'https://hajir.is-a.dev/kirana', status: 'stable', catKey: 'cat_ai_bot', descKey: 'ai_kirana_desc', thumbClass: 'kirana', icon: 'ic37' },
   ];
 
   const SITE_GAMES = [
-    { name: 'Chess', nameKey: 'game_chess_name', url: 'https://hajir.is-a.dev/chess', status: 'demo', tagKey: 'game_chess_tag', descKey: 'game_chess_desc', thumbClass: 'chess', icon: 'ic30', catIcon: 'ic16', external: false },
+    { name: 'Chess', nameKey: 'game_chess_name', url: 'https://hajir.is-a.dev/chess', status: 'stable', tagKey: 'game_chess_tag', descKey: 'game_chess_desc', thumbClass: 'chess', icon: 'ic30', catIcon: 'ic16', external: false },
     { name: 'Loveyou', nameKey: 'game_loveyou_name', url: 'https://hajir.is-a.dev/loveyou', status: 'stable', tagKey: 'game_loveyou_tag', descKey: 'game_loveyou_desc', thumbClass: 'loveyou', icon: 'ic35', catIcon: 'ic41', external: false },
-    { name: 'Orbit Weaver', nameKey: 'game_orbit_name', url: 'https://hajir.is-a.dev/game/orbit-weaver.html', status: 'demo', tagKey: 'game_orbit_tag', descKey: 'game_orbit_desc', thumbClass: 'orbit', icon: 'ic16', external: false },
-    { name: 'Starfall', nameKey: 'game_starfall_name', url: 'https://hajir.is-a.dev/game/starfall.html', status: 'demo', tagKey: 'game_starfall_tag', descKey: 'game_starfall_desc', thumbClass: 'starfall', icon: 'ic41', external: false },
+    { name: 'Orbit Weaver', nameKey: 'game_orbit_name', url: 'https://hajir.is-a.dev/gm/games/orbit-weaver', status: 'stable', tagKey: 'game_orbit_tag', descKey: 'game_orbit_desc', thumbClass: 'orbit', icon: 'ic16', external: false },
+    { name: 'Starfall', nameKey: 'game_starfall_name', url: 'https://hajir.is-a.dev/gm/games/starfall', status: 'stable', tagKey: 'game_starfall_tag', descKey: 'game_starfall_desc', thumbClass: 'starfall', icon: 'ic41', external: false },
   ];
 
   const svgIcon = (name, cls) => `<svg class="${cls}" data-icon="${name}" aria-hidden="true"></svg>`;
@@ -416,7 +416,10 @@ function whenTailwindReady(cb) {
     const desktopMQ  = window.matchMedia('(min-width: 768px)');
     const reducedMQ  = window.matchMedia('(prefers-reduced-motion: reduce)');
     const supportsIO = 'IntersectionObserver' in window;
-    const hasGsap    = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
+    /* GSAP sengaja tidak dipakai untuk reveal. Dua sistem (GSAP + transisi CSS)
+       bisa saling bertabrakan dan menimbulkan kedipan. Sekarang hanya
+       IntersectionObserver + transisi CSS. */
+    const hasGsap    = false;
     let observer     = null;
     let triggers     = [];
     let registered   = new WeakSet();
@@ -437,8 +440,8 @@ function whenTailwindReady(cb) {
         }
       }, {
         root: null,
-        rootMargin: '0px 0px 200px 0px',
-        threshold: 0.01,
+        rootMargin: '0px 0px -40px 0px',
+        threshold: 0.12,
       });
       return observer;
     }
