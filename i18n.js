@@ -202,7 +202,7 @@ window.i18n = {
     donate_buzz: 'Buzz',
 
     /* --- Footer --- */
-    footer_copy: '© 2026 Haiere · Dibuat dengan sederhana dan penuh perhatian.',
+    footer_copy: '© 2026 Muhaajir · Dibuat dengan sederhana dan penuh perhatian.',
     footer_disclaimer: 'Catatan: gunakan alat ini dengan bijak. Haiere tidak bertanggung jawab atas kehilangan data.',
     footer_about: 'Pembuat web dan musisi. Semua alat dibuat untuk web terbuka: ringan, fokus, dan mudah dipakai.',
     footer_secure: 'HTTPS AMAN · WEB TERBUKA',
@@ -438,7 +438,7 @@ window.i18n = {
     donate_buzz: 'Buzz',
 
     /* --- Footer --- */
-    footer_copy: '© 2026 Haiere · Made simply, with care.',
+    footer_copy: '© 2026 Muhaajir · Made simply, with care.',
     footer_disclaimer: 'Note: Please use these tools wisely. Haiere is not responsible for lost data.',
     footer_about: 'Web maker and musician. Every tool is built for the open web: light, focused, and easy to use.',
     footer_secure: 'HTTPS SECURE · OPEN WEB',
