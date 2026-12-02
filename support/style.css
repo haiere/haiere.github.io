@@ -401,8 +401,40 @@ body {
     background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
 }
 
+/* Saweria - Warm Amber / Gold Brand Color */
+.card-saweria {
+    background: linear-gradient(135deg, #faae2b 0%, #f59e0b 100%);
+    color: #18181b;
+}
+.card-saweria .desc {
+    color: rgba(24, 24, 27, 0.82);
+}
+.card-saweria .icon-box {
+    background: rgba(24, 24, 27, 0.12);
+    color: #18181b;
+}
+
+/* Trakteer - Signature Crimson / Red Brand Color */
+.card-trakteer {
+    background: linear-gradient(135deg, #be1e2d 0%, #991b1b 100%);
+}
+
 .card-paypal {
     background: linear-gradient(135deg, #003087 0%, #0079c1 100%);
+}
+
+/* OKX Wallet - Sleek Black with Neon Lime Accent */
+.card-okx {
+    background: linear-gradient(135deg, #121212 0%, #22252a 100%);
+    border-color: rgba(188, 255, 47, 0.45);
+}
+.card-okx .icon-box {
+    background: rgba(188, 255, 47, 0.16);
+    color: #bcff2f;
+}
+.card-okx .net-tag {
+    background: rgba(188, 255, 47, 0.18);
+    color: #d9ff80;
 }
 
 .card-btc {

@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     document.querySelectorAll('.crypto-card').forEach(card => {
-        // Automatically unlock if address is no longer "Comingsoon" and developer forgot to remove is-locked
+        // Automatically unlock if address is no longer "Comingsoon"
         const addrEl = card.querySelector('.address-text');
         if (addrEl) {
             const rawText = addrEl.textContent.trim();
