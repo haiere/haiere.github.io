@@ -105,6 +105,13 @@ Each card opens the tool in a new tab and has a **How to Use** button. For most 
 | `03` | **Orbit Weaver** | [`/gm/games/orbit-weaver`](https://hajir.is-a.dev/gm/games/orbit-weaver) | Arcade | Stable |
 | `04` | **Starfall** | [`/gm/games/starfall`](https://hajir.is-a.dev/gm/games/starfall) | Arcade | Stable |
 
+### Connect and Support
+
+- **`/connect`** is the page for getting in touch: email, GitHub, and social channels.
+- **`/support`** lists ways to support the work, from donation links to free options such as sharing the site or starring the repository.
+
+Both pages sit at the root of the site and are linked from the menu, the footer, and the 404 page. The PayPal entry on `/support` stays locked until a real link is added. Details are in [MODERNIZATION.md](MODERNIZATION.md).
+
 ## Motion and performance
 
 The site adjusts its effects to the device. The tier is decided by an inline script in `<head>` before the stylesheets load, and it is written to `<html data-perf>`.
@@ -147,6 +154,8 @@ To test a tier, change the attribute and reload. The attribute is recalculated o
 - **Messages are announced.** Toasts and form status use `role="status"` (errors use `role="alert"` for toasts). Invalid form fields get `aria-invalid="true"`.
 - **Decorative layers are hidden** from assistive technology and do not take pointer input.
 - **Contrast, measured in Chromium:** body text is 12.2:1 in light mode and 15.1:1 in dark mode. Accent text is 4.9:1 in light and 10.5:1 in dark. White on the light accent button is 5.7:1.
+- **Back to top stays out of the tab order while hidden.** When the button is hidden it is `inert`, so keyboard focus cannot land on it. Its scroll respects reduced motion.
+- **System contrast and colour settings are respected.** `prefers-contrast: more` strengthens muted text and glass borders. `forced-colors` mode uses system colours for focus rings.
 
 ## Tech stack
 
@@ -190,6 +199,8 @@ Then open `http://localhost:8000` in your browser.
 ### Build
 
 No build is required. Deploy the files as they are.
+
+Deployment steps and the post-deploy checklist are in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Usage
 
@@ -241,6 +252,8 @@ The DOM order matches the visual order, the keyboard order, and the accessibilit
 .
 ├── index.html            Main page: SEO metadata, JSON-LD, markup, icon sprite, boot script
 ├── styleguide.html       Design-system reference: tokens, components, motion, accessibility
+├── connect/              Connect page (/connect)
+├── support/              Support page (/support)
 ├── style.css             Design tokens, layout, components, motion, tier rules
 ├── aurora.css            Milky Way background styles
 ├── aurora.js             Background behaviour: stars, meteors, parallax, spotlight, ripples
@@ -249,6 +262,10 @@ The DOM order matches the visual order, the keyboard order, and the accessibilit
 ├── i18n.js               English and Indonesian strings
 ├── icons.js              SVG icon registry
 ├── manifest.webmanifest  PWA metadata, icons, screenshots, shortcuts
+├── robots.txt            Crawler rules
+├── sitemap.xml           Sitemap for search engines
+├── MODERNIZATION.md      Modernization notes and QA checklist
+├── DEPLOYMENT.md         Build, deploy, and post-deploy steps
 ├── LICENSE               MIT License
 └── README.md             This file
 ```

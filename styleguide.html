@@ -1269,6 +1269,7 @@ pre .p { color: var(--accent-ink); }
   }
 }
 </style>
+  <link rel="canonical" href="https://hajir.is-a.dev/styleguide.html" />
 </head>
 
 <body>
@@ -2052,6 +2053,7 @@ pre .p { color: var(--accent-ink); }
         <h3 class="rule-group-title">Keyboard and screen readers</h3>
         <ol class="rules">
           <li><strong>Focus is always visible.</strong> <code>:focus-visible</code> draws a 3px accent outline with a 3px offset. It is restyled, never removed. Bare <code>:focus</code> has no styling.</li>
+          <li><strong>Back to top is out of the tab order while hidden.</strong> The button is <code>inert</code> until it appears, so keyboard focus cannot land on an invisible control. Its scroll uses <code>behavior: auto</code> when reduced motion is on.</li>
           <li><strong>Touch targets are at least 44px tall.</strong> Buttons, toggles, filters, and drawer items were measured at 390px wide.</li>
           <li><strong>Overlays manage focus.</strong> The drawer, documentation modal, and cookie settings move focus inside, keep Tab within the dialog, close on Escape, and return focus to the trigger. Body scroll is locked by reference count, so stacked overlays do not unlock early.</li>
           <li><strong>Filters are a toolbar.</strong> The tool filters use <code>role="toolbar"</code> with <code>aria-pressed</code>. Arrow keys move between them.</li>
@@ -2067,6 +2069,7 @@ pre .p { color: var(--accent-ink); }
         <ol class="rules">
           <li><strong>Light.</strong> Body text 12.2:1. Muted text 7.1:1. Accent text 4.9:1. White on accent button 5.7:1. Success 4.7:1. Error 5.6:1.</li>
           <li><strong>Dark.</strong> Body text 15.1:1. Muted text 6.5:1. Accent text 10.5:1. Navy on cyan button 10.5:1. Success 6.5:1. Error 6.0:1.</li>
+          <li><strong>More contrast and forced colours.</strong> With <code>prefers-contrast: more</code>, muted text and glass borders get stronger colours. In <code>forced-colors</code> mode, focus rings use system colours.</li>
           <li><strong>Floor.</strong> Body and small text must reach 4.5:1. Large text and UI borders must reach 3:1. Both themes are checked in Chromium on the live components.</li>
         </ol>
       </div>

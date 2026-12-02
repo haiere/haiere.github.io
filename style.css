@@ -2812,3 +2812,31 @@ summary:focus-visible,
 /* ---------- GAMES: link ke halaman /gm ---------- */
 .games-more { display: flex; justify-content: center; margin-top: 32px; }
 .games-more .tool-open-btn { min-height: 44px; }
+
+/* ============================================================
+   SESI 3 — Modernisasi CSS (additive, tidak mengubah nilai token
+   aurora, warna, gradien, animasi, atau layout yang sudah ada)
+   ============================================================ */
+
+/* Tipografi: heading seimbang, paragraf rapi (progressive — browser lama abaikan) */
+h1, h2, h3 { text-wrap: balance; }
+.section p, .about-card p { text-wrap: pretty; }
+
+/* Kontras lebih tinggi bila user meminta (tidak aktif secara default) */
+@media (prefers-contrast: more) {
+  :root { --text-muted: #3F2D38; }
+  .dark { --text-muted: #E2D5DC; }
+  .glass-card, .glass-pill { border-color: currentColor; }
+}
+
+/* Forced colors / Windows High Contrast: fokus tetap terlihat */
+@media (forced-colors: active) {
+  :focus-visible { outline: 3px solid CanvasText; outline-offset: 3px; }
+  .skip-link:focus { outline: 3px solid Highlight; }
+}
+
+/* Scroll: cegah scroll chaining di panel/drawer yang bisa di-scroll */
+.drawer-support, .header-search-results { overscroll-behavior: contain; }
+
+/* Fokus hanya untuk navigasi keyboard, bukan klik mouse */
+:focus:not(:focus-visible) { outline: none; }

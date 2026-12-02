@@ -295,6 +295,7 @@ function whenTailwindReady(cb) {
           backTop.style.opacity = shouldShow ? '1' : '0';
           backTop.style.pointerEvents = shouldShow ? 'auto' : 'none';
           backTop.setAttribute('aria-hidden', shouldShow ? 'false' : 'true');
+          backTop.inert = !shouldShow; /* tombol tersembunyi tidak bisa difokus keyboard */
         }
       }
       ticking = false;
@@ -310,7 +311,10 @@ function whenTailwindReady(cb) {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  if (backTop) backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  if (backTop) backTop.addEventListener('click', () => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
 
   /* ==========================================================
      4. DRAWER
