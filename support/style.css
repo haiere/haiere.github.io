@@ -292,7 +292,8 @@ body {
     line-height: 1.25;
     display: flex;
     align-items: center;
-    gap: 8px;
+    flex-wrap: wrap;
+    gap: 6px 8px;
 }
 
 .net-tag {
@@ -302,7 +303,8 @@ body {
     padding: 2px 7px;
     border-radius: 6px;
     background: rgba(0, 0, 0, 0.25);
-    color: rgba(255, 255, 255, 0.9);
+    color: rgba(255, 255, 255, 0.92);
+    white-space: nowrap;
 }
 
 .desc {
@@ -471,6 +473,87 @@ body {
 
 .card-sol {
     background: linear-gradient(135deg, #9945ff 0%, #14f195 100%);
+}
+
+/* Bitcoin Taproot */
+.card-btc-taproot {
+    background: linear-gradient(135deg, #ea580c 0%, #9a3412 100%);
+}
+
+/* Tron (TRX) */
+.card-trx {
+    background: linear-gradient(135deg, #ef0027 0%, #9f001a 100%);
+}
+
+/* X Layer (OKX) */
+.card-xlayer {
+    background: linear-gradient(135deg, #16181d 0%, #272b33 100%);
+    border-color: rgba(188, 255, 47, 0.42);
+}
+.card-xlayer .icon-box {
+    background: rgba(188, 255, 47, 0.16);
+    color: #bcff2f;
+}
+.card-xlayer .net-tag {
+    background: rgba(188, 255, 47, 0.18);
+    color: #d9ff80;
+}
+
+/* OKB (OKX) */
+.card-okb {
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+    border-color: rgba(147, 197, 253, 0.4);
+}
+.card-okb .icon-box {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+}
+
+/* Robinhood Chain */
+.card-robinhood {
+    background: linear-gradient(135deg, #00c805 0%, #008a04 100%);
+    color: #091e0b;
+}
+.card-robinhood .desc {
+    color: rgba(9, 30, 11, 0.85);
+}
+.card-robinhood .icon-box {
+    background: rgba(9, 30, 11, 0.14);
+    color: #091e0b;
+}
+.card-robinhood .net-tag {
+    background: rgba(9, 30, 11, 0.16);
+    color: #091e0b;
+}
+
+/* USDG (Global Dollar) */
+.card-usdg {
+    background: linear-gradient(135deg, #0d9488 0%, #115e59 100%);
+}
+
+/* USD Base (USDC on Base) */
+.card-usdbase {
+    background: linear-gradient(135deg, #0052ff 0%, #0039b3 100%);
+}
+
+/* Responsive tweaks for smaller screens */
+@media (max-width: 440px) {
+    .container {
+        padding: 36px 14px 32px;
+    }
+    .card {
+        padding: 12px 14px;
+    }
+    .name {
+        font-size: 14.5px;
+    }
+    .crypto-card .address-text {
+        font-size: 11.5px;
+    }
+    .copy-pill {
+        padding: 5px 10px;
+        font-size: 11px;
+    }
 }
 
 /* Toast Notification */
