@@ -81,7 +81,7 @@ body {
     z-index: 1;
     max-width: 600px;
     margin: 0 auto;
-    padding: 52px 20px 40px;
+    padding: 52px 20px 44px;
     display: flex;
     flex-direction: column;
     gap: 36px;
@@ -164,8 +164,15 @@ body {
     max-width: 440px;
 }
 
+.nav-actions {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
 .btn-back {
-    margin-top: 8px;
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -175,7 +182,7 @@ body {
     font-family: var(--font-display);
     font-weight: 600;
     font-size: 13.5px;
-    padding: 10px 20px;
+    padding: 10px 18px;
     border-radius: 999px;
     text-decoration: none;
     backdrop-filter: blur(8px);
@@ -188,15 +195,16 @@ body {
 }
 
 .btn-back .icon {
-    width: 16px;
-    height: 16px;
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
 }
 
 /* Sections & Grids */
 .sections {
     display: flex;
     flex-direction: column;
-    gap: 30px;
+    gap: 32px;
 }
 
 .group {
@@ -210,13 +218,13 @@ body {
     font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: rgba(255, 255, 255, 0.65);
+    color: rgba(255, 255, 255, 0.68);
     padding-left: 4px;
 }
 
 .helper-note {
     font-size: 12.5px;
-    color: rgba(255, 255, 255, 0.55);
+    color: rgba(255, 255, 255, 0.58);
     padding-left: 4px;
     margin-top: -6px;
 }
@@ -227,7 +235,7 @@ body {
     gap: 12px;
 }
 
-/* Card Base (Supports both <a> and <button>) */
+/* Card Base (Consistent for <a>, <button>, and <div>) */
 .card {
     width: 100%;
     text-align: left;
@@ -241,18 +249,18 @@ body {
     border: 1px solid rgba(255, 255, 255, 0.16);
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
     transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, filter 0.2s ease;
-    min-height: 64px;
+    min-height: 68px;
     cursor: pointer;
 }
 
 .card:not(.is-locked):hover {
-    transform: translateY(-3px) scale(1.015);
+    transform: translateY(-3px) scale(1.012);
     box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
     filter: brightness(1.06);
 }
 
 .card:not(.is-locked):active {
-    transform: scale(0.98);
+    transform: scale(0.985);
 }
 
 .card:focus-visible {
@@ -261,9 +269,9 @@ body {
 }
 
 .icon-box {
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
     background: rgba(255, 255, 255, 0.18);
     display: flex;
     align-items: center;
@@ -272,17 +280,19 @@ body {
 }
 
 .icon-box svg {
-    width: 21px;
-    height: 21px;
+    width: 22px;
+    height: 22px;
+    display: block;
 }
 
 .info {
     flex: 1;
     min-width: 0;
     margin-left: 14px;
-    margin-right: 10px;
+    margin-right: 12px;
     display: flex;
     flex-direction: column;
+    gap: 2px;
 }
 
 .name {
@@ -303,7 +313,7 @@ body {
     padding: 2px 7px;
     border-radius: 6px;
     background: rgba(0, 0, 0, 0.25);
-    color: rgba(255, 255, 255, 0.92);
+    color: rgba(255, 255, 255, 0.94);
     white-space: nowrap;
 }
 
@@ -318,12 +328,14 @@ body {
 .crypto-card .address-text {
     font-family: var(--font-mono);
     font-size: 12.5px;
+    letter-spacing: -0.01em;
 }
 
 .arrow {
     font-family: var(--font-mono);
     font-size: 16px;
     opacity: 0.85;
+    flex-shrink: 0;
     transition: transform 0.25s ease;
 }
 
@@ -343,11 +355,13 @@ body {
     font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 600;
-    padding: 6px 12px;
+    padding: 6px 13px;
     border-radius: 10px;
     background: rgba(255, 255, 255, 0.22);
     border: 1px solid rgba(255, 255, 255, 0.25);
     color: inherit;
+    min-width: 68px;
+    text-align: center;
     transition: background 0.2s ease, transform 0.2s ease;
 }
 
@@ -355,7 +369,7 @@ body {
     background: rgba(255, 255, 255, 0.32);
 }
 
-/* Locked / Coming Soon State (Dimmed + Padlock Icon) */
+/* Locked / Coming Soon State */
 .card.is-locked {
     opacity: 0.48;
     filter: saturate(0.55) brightness(0.82);
@@ -369,11 +383,12 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
     border-radius: 10px;
     background: rgba(0, 0, 0, 0.35);
     color: rgba(255, 255, 255, 0.9);
+    flex-shrink: 0;
 }
 
 .lock-badge svg {
@@ -381,7 +396,6 @@ body {
     height: 15px;
 }
 
-/* Hide lock icon automatically once .is-locked is removed */
 .card:not(.is-locked) .lock-badge {
     display: none;
 }
@@ -399,11 +413,6 @@ body {
     color: #18181b;
 }
 
-.card-sociabuzz {
-    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
-}
-
-/* Saweria - Warm Amber / Gold Brand Color */
 .card-saweria {
     background: linear-gradient(135deg, #faae2b 0%, #f59e0b 100%);
     color: #18181b;
@@ -416,7 +425,10 @@ body {
     color: #18181b;
 }
 
-/* Trakteer - Signature Crimson / Red Brand Color */
+.card-sociabuzz {
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+}
+
 .card-trakteer {
     background: linear-gradient(135deg, #be1e2d 0%, #991b1b 100%);
 }
@@ -425,18 +437,9 @@ body {
     background: linear-gradient(135deg, #003087 0%, #0079c1 100%);
 }
 
-/* OKX Wallet - Sleek Black with Neon Lime Accent */
-.card-okx {
-    background: linear-gradient(135deg, #121212 0%, #22252a 100%);
-    border-color: rgba(188, 255, 47, 0.45);
-}
-.card-okx .icon-box {
-    background: rgba(188, 255, 47, 0.16);
-    color: #bcff2f;
-}
-.card-okx .net-tag {
-    background: rgba(188, 255, 47, 0.18);
-    color: #d9ff80;
+/* Crypto Brand Cards */
+.card-usdt {
+    background: linear-gradient(135deg, #26a17b 0%, #1a7a5c 100%);
 }
 
 .card-btc {
@@ -445,6 +448,10 @@ body {
 
 .card-eth {
     background: linear-gradient(135deg, #627eea 0%, #3b5998 100%);
+}
+
+.card-sol {
+    background: linear-gradient(135deg, #9945ff 0%, #14f195 100%);
 }
 
 .card-bnb {
@@ -463,29 +470,31 @@ body {
     color: #18181b;
 }
 
-.card-usdt {
-    background: linear-gradient(135deg, #26a17b 0%, #1a7a5c 100%);
+.card-usdbase {
+    background: linear-gradient(135deg, #0052ff 0%, #0039b3 100%);
+}
+
+.card-trx {
+    background: linear-gradient(135deg, #ef0027 0%, #9f001a 100%);
 }
 
 .card-doge {
     background: linear-gradient(135deg, #c2a633 0%, #9e841e 100%);
 }
 
-.card-sol {
-    background: linear-gradient(135deg, #9945ff 0%, #14f195 100%);
-}
-
-/* Bitcoin Taproot */
 .card-btc-taproot {
     background: linear-gradient(135deg, #ea580c 0%, #9a3412 100%);
 }
 
-/* Tron (TRX) */
-.card-trx {
-    background: linear-gradient(135deg, #ef0027 0%, #9f001a 100%);
+.card-usdg {
+    background: linear-gradient(135deg, #0d9488 0%, #115e59 100%);
 }
 
-/* X Layer (OKX) */
+.card-okb {
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+    border-color: rgba(147, 197, 253, 0.4);
+}
+
 .card-xlayer {
     background: linear-gradient(135deg, #16181d 0%, #272b33 100%);
     border-color: rgba(188, 255, 47, 0.42);
@@ -499,17 +508,6 @@ body {
     color: #d9ff80;
 }
 
-/* OKB (OKX) */
-.card-okb {
-    background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
-    border-color: rgba(147, 197, 253, 0.4);
-}
-.card-okb .icon-box {
-    background: rgba(255, 255, 255, 0.18);
-    color: #ffffff;
-}
-
-/* Robinhood Chain */
 .card-robinhood {
     background: linear-gradient(135deg, #00c805 0%, #008a04 100%);
     color: #091e0b;
@@ -526,16 +524,6 @@ body {
     color: #091e0b;
 }
 
-/* USDG (Global Dollar) */
-.card-usdg {
-    background: linear-gradient(135deg, #0d9488 0%, #115e59 100%);
-}
-
-/* USD Base (USDC on Base) */
-.card-usdbase {
-    background: linear-gradient(135deg, #0052ff 0%, #0039b3 100%);
-}
-
 /* Responsive tweaks for smaller screens */
 @media (max-width: 440px) {
     .container {
@@ -543,6 +531,11 @@ body {
     }
     .card {
         padding: 12px 14px;
+        min-height: 62px;
+    }
+    .icon-box {
+        width: 38px;
+        height: 38px;
     }
     .name {
         font-size: 14.5px;
@@ -553,6 +546,7 @@ body {
     .copy-pill {
         padding: 5px 10px;
         font-size: 11px;
+        min-width: 58px;
     }
 }
 
