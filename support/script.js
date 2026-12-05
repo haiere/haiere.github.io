@@ -37,11 +37,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     document.querySelectorAll('.crypto-card').forEach(card => {
-        // Automatically unlock if address is no longer "Comingsoon"
         const addrEl = card.querySelector('.address-text');
         if (addrEl) {
-            const rawText = addrEl.textContent.trim();
-            if (rawText.toLowerCase() !== 'comingsoon' && rawText !== '') {
+            const rawText = addrEl.textContent.trim().toLowerCase();
+            if (rawText !== 'comingsoon' && rawText !== 'coming soon' && rawText !== '') {
                 card.classList.remove('is-locked');
                 card.removeAttribute('disabled');
             }
@@ -51,17 +50,20 @@ document.addEventListener('DOMContentLoaded', () => {
             if (card.classList.contains('is-locked')) return;
 
             const address = addrEl ? addrEl.textContent.trim() : '';
-            if (!address || address.toLowerCase() === 'comingsoon') return;
+            const normalized = address.toLowerCase();
+            if (!address || normalized === 'comingsoon' || normalized === 'coming soon') return;
 
             navigator.clipboard.writeText(address).then(() => {
                 const pill = card.querySelector('.copy-pill');
                 const coinName = card.querySelector('.name')?.childNodes[0]?.textContent?.trim() || 'Wallet';
                 const netTag = card.querySelector('.net-tag')?.textContent?.trim();
                 const label = netTag ? `${coinName} (${netTag})` : coinName;
+
                 if (pill) {
-                    const prev = pill.textContent;
                     pill.textContent = 'Copied!';
-                    setTimeout(() => { pill.textContent = prev; }, 1800);
+                    setTimeout(() => {
+                        pill.textContent = 'Copy';
+                    }, 1800);
                 }
                 showToast(`${label} address copied!`);
             }).catch(() => {
