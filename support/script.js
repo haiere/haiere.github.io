@@ -56,12 +56,14 @@ document.addEventListener('DOMContentLoaded', () => {
             navigator.clipboard.writeText(address).then(() => {
                 const pill = card.querySelector('.copy-pill');
                 const coinName = card.querySelector('.name')?.childNodes[0]?.textContent?.trim() || 'Wallet';
+                const netTag = card.querySelector('.net-tag')?.textContent?.trim();
+                const label = netTag ? `${coinName} (${netTag})` : coinName;
                 if (pill) {
                     const prev = pill.textContent;
                     pill.textContent = 'Copied!';
                     setTimeout(() => { pill.textContent = prev; }, 1800);
                 }
-                showToast(`${coinName} address copied!`);
+                showToast(`${label} address copied!`);
             }).catch(() => {
                 showToast('Failed to copy address');
             });
