@@ -2840,3 +2840,17 @@ h1, h2, h3 { text-wrap: balance; }
 
 /* Fokus hanya untuk navigasi keyboard, bukan klik mouse */
 :focus:not(:focus-visible) { outline: none; }
+
+/* ============================================================
+   Scroll perf (mobile / coarse pointer): hilangkan filter: blur()
+   pada .mesh-field. Blur di parent yang anaknya bergerak (animasi
+   transform) dihitung ulang setiap frame saat scroll. Pengganti:
+   tiap blob memakai radial-gradient yang memudar sendiri, sehingga
+   tampilannya tetap lembut tanpa biaya filter.
+   ============================================================ */
+@media (max-width: 767px), (pointer: coarse) {
+  html[data-perf] .mesh-field { filter: none; }
+  .mesh-blob.m1 { background: radial-gradient(closest-side, var(--mesh-1), transparent); }
+  .mesh-blob.m2 { background: radial-gradient(closest-side, var(--mesh-2), transparent); }
+  .mesh-blob.m3 { background: radial-gradient(closest-side, var(--mesh-3), transparent); }
+}
