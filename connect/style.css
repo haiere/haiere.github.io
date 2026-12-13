@@ -284,7 +284,7 @@ body {
     padding-inline: 1.1rem;
     border-radius: var(--radius-full);
     text-decoration: none;
-    transition: transform 0.25s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease;
+    transition: transform 0.25s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 @supports (backdrop-filter: blur(8px)) {
@@ -297,6 +297,18 @@ body {
     transform: translateY(-2px);
     background: var(--surface-glass-hover);
     border-color: color-mix(in srgb, #ffffff 32%, transparent);
+}
+
+.btn-nav.btn-cta-raia {
+    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+    border-color: rgba(255, 255, 255, 0.32);
+    color: #ffffff;
+    box-shadow: 0 8px 22px rgba(99, 102, 241, 0.35);
+}
+
+.btn-nav.btn-cta-raia:hover {
+    box-shadow: 0 12px 26px rgba(99, 102, 241, 0.48);
+    filter: brightness(1.06);
 }
 
 .btn-nav .icon {
@@ -422,6 +434,20 @@ body {
     text-overflow: ellipsis;
 }
 
+.cta-pill {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding-block: 0.35rem;
+    padding-inline: 0.65rem;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
 .arrow {
     font-family: var(--font-mono);
     font-size: 1.05rem;
@@ -437,6 +463,11 @@ body {
 /* ==========================================================================
    Brand-Matched Gradients
    ========================================================================== */
+.card-raia {
+    background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+    border-color: rgba(196, 181, 253, 0.45);
+}
+
 .card-youtube {
     background: linear-gradient(135deg, #e62117 0%, #b31217 100%);
 }
