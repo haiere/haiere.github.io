@@ -366,3 +366,17 @@ Developed by **Hajir Muhaajir**.
 <br />
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0A192F,50:7FD8CB,100:B4788C&height=140&section=footer&text=Useful%20tools%2C%20thoughtful%20experiments&fontSize=22&fontColor=FFFFFF&animation=fadeIn" alt="Footer" />
+
+---
+
+<div align="center">
+
+<sub>
+&copy;2026 Muhaajir Made With Love<br />
+<a href="https://hajir.is-a.dev/raia-footer/privacy">Privacy</a> &middot;
+<a href="https://hajir.is-a.dev/raia-footer/terms">Terms</a> &middot;
+<a href="https://hajir.is-a.dev/connect">Connect</a> &middot;
+<a href="https://hajir.is-a.dev/support">Donate</a>
+</sub>
+
+</div>
