@@ -1328,7 +1328,7 @@ svg[data-icon] {
   border: 1px solid rgba(250, 204, 21, 0.4);
   box-shadow: 0 8px 24px rgba(250, 204, 21, 0.22);
 }
-.support-cta--buzz {
+.support-cta--suport {
   background: #2563eb;
   color: #fff;
   border: 1px solid rgba(37, 99, 235, 0.4);
@@ -1336,7 +1336,7 @@ svg[data-icon] {
 }
 .support-cta:hover { transform: translateY(-2px); }
 .support-cta--coffee:hover { box-shadow: 0 12px 28px rgba(250, 204, 21, 0.32); }
-.support-cta--buzz:hover   { background: #1d4ed8; box-shadow: 0 12px 28px rgba(37, 99, 235, 0.32); }
+.support-cta--suport:hover   { background: #1d4ed8; box-shadow: 0 12px 28px rgba(37, 99, 235, 0.32); }
 .support-note {
   margin-top: 0.75rem;
   text-align: center;
@@ -2126,7 +2126,7 @@ html:not(.js) .reveal {
 }
 .support-btn:hover { transform: translateY(-2px); }
 .support-btn--coffee { background: linear-gradient(135deg, #fcd34d, #facc15); color: #0f172a; }
-.support-btn--buzz   { background: linear-gradient(135deg, #3b82f6, #4f46e5); color: #fff; }
+.support-btn--suport   { background: linear-gradient(135deg, #3b82f6, #4f46e5); color: #fff; }
 
 .drawer-nav { display: flex; flex-direction: column; gap: 0.25rem; padding: 1rem; flex: 1; }
 
@@ -2853,4 +2853,383 @@ h1, h2, h3 { text-wrap: balance; }
   .mesh-blob.m1 { background: radial-gradient(closest-side, var(--mesh-1), transparent); }
   .mesh-blob.m2 { background: radial-gradient(closest-side, var(--mesh-2), transparent); }
   .mesh-blob.m3 { background: radial-gradient(closest-side, var(--mesh-3), transparent); }
+}
+
+/* ============================================================
+   FLOATING NAV v2
+   - Header jadi pill mengambang (brand | search | aksi | menu)
+   - Pill mengecil saat scroll (.scrolled dari script.js)
+   - Tombol menu = pill sendiri di kanan atas
+   - Drawer masuk dari kanan ke kiri sebagai panel melayang,
+     tidak menutupi layar; logo di pojok kiri atas drawer
+   ============================================================ */
+
+/* Wrapper header: transparan, hanya pill yang bisa diklik */
+#nav {
+  top: 12px; left: 0; right: 0; height: auto;
+  padding: 0 12px;
+  background: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  transform: none;
+  pointer-events: none;
+  z-index: 58;
+}
+#nav .header-inner {
+  pointer-events: none;
+  gap: 8px;
+  padding: 0;
+  max-width: 1280px;
+}
+
+/* Gaya pill bersama */
+#nav a[href="#hero"],
+#nav .header-actions,
+#nav .header-search,
+#nav #menu-btn {
+  pointer-events: auto;
+  background: rgba(255, 250, 252, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+  border-radius: 999px;
+  height: 52px;
+  transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              padding 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              background 0.35s ease, box-shadow 0.35s ease;
+}
+.dark #nav a[href="#hero"],
+.dark #nav .header-actions,
+.dark #nav .header-search,
+.dark #nav #menu-btn {
+  background: rgba(10, 25, 47, 0.9);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* Brand pill (kiri) */
+#nav a[href="#hero"] {
+  padding: 0 16px 0 8px;
+  gap: 0.5rem;
+  transform-origin: left center;
+}
+#nav .logo-img { width: 36px; height: 36px; transition: width 0.35s, height 0.35s; }
+#nav .brand-text { transition: font-size 0.35s; }
+
+/* Pill aksi (search/theme) */
+#nav .header-actions {
+  padding: 4px 6px;
+  gap: 2px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+}
+#nav #raiaspace-nav-btn,
+#nav #theme-toggle { height: 42px; min-width: 42px; border-radius: 999px; }
+
+/* Tombol menu: pill mengambang sendiri */
+#nav #menu-btn {
+  width: 52px; min-width: 52px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+
+/* Search pill (desktop) */
+#nav .header-search { height: 52px; border-radius: 999px; padding: 0 12px; }
+
+/* Keadaan scroll: semua pill mengecil */
+#nav.scrolled a[href="#hero"],
+#nav.scrolled .header-actions,
+#nav.scrolled .header-search,
+#nav.scrolled #menu-btn { height: 44px; }
+#nav.scrolled a[href="#hero"] { padding: 0 14px 0 6px; }
+#nav.scrolled .logo-img { width: 30px; height: 30px; }
+#nav.scrolled .brand-text { font-size: 0.9rem; }
+#nav.scrolled #menu-btn { width: 44px; min-width: 44px; }
+#nav.scrolled .header-actions { padding: 0 4px; }
+#nav.scrolled #raiaspace-nav-btn,
+#nav.scrolled #theme-toggle { height: 36px; min-width: 36px; }
+
+/* Saat drawer terbuka: brand pindah ke drawer (pojok kiri atas) */
+html.drawer-open #nav a[href="#hero"] {
+  opacity: 0; transform: translateX(-10px); pointer-events: none;
+}
+html.drawer-open #nav .header-search { opacity: 0; pointer-events: none; }
+
+/* Layar sempit: teks brand tetap tampil, hanya padding dikecilkan */
+@media (max-width: 400px) {
+  #nav a[href="#hero"] { padding: 0 10px 0 6px; }
+  #nav .brand-text { font-size: 0.95rem; }
+}
+
+/* Drawer: panel dari kanan ke kiri, melayang di bawah header */
+#nav-drawer {
+  top: 74px; right: 12px; left: auto; bottom: auto;
+  width: min(320px, calc(100vw - 24px));
+  max-width: none;
+  height: auto;
+  max-height: calc(100dvh - 92px);
+  border-radius: 24px;
+  overflow: hidden;
+  background: rgba(255, 250, 252, 0.97);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+  transform: translateX(calc(100% + 24px));
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.3s ease,
+              visibility 0s linear 0.45s;
+}
+#nav-drawer.open {
+  transform: translateX(0);
+  opacity: 1;
+  visibility: visible;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.3s ease,
+              visibility 0s;
+}
+.dark #nav-drawer {
+  background: rgba(10, 25, 47, 0.97);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+#nav-drawer .drawer-inner {
+  max-height: calc(100dvh - 92px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Overlay tidak lagi menggelapkan layar: hanya penangkap klik di luar drawer */
+#drawer-overlay,
+#drawer-overlay.active { background: transparent !important; }
+#nav .header-actions { margin-left: auto; }
+#nav .header-search { margin-left: 0; }
+
+/* ============================================================
+   REVISI: header tanpa background, brand pindah ke drawer
+   ============================================================ */
+
+/* Pill header tanpa fill, border, maupun shadow */
+#nav a[href="#hero"],
+#nav .header-actions,
+#nav .header-search,
+#nav #menu-btn,
+.dark #nav a[href="#hero"],
+.dark #nav .header-actions,
+.dark #nav .header-search,
+.dark #nav #menu-btn {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#nav .header-search { background: rgba(255, 250, 252, 0.9) !important; border: 1px solid rgba(148, 163, 184, 0.2) !important; }
+.dark #nav .header-search { background: rgba(10, 25, 47, 0.9) !important; border-color: rgba(255, 255, 255, 0.08) !important; }
+html.drawer-open #nav .header-search { background: transparent !important; border: 0 !important; }
+
+/* Drawer: tombol silang kedua dihapus, hanya silang di header */
+#drawer-close { display: none !important; }
+
+/* Drawer: logo + HajirStudio satu baris di pojok kiri atas */
+.drawer-header > div:first-child {
+  display: flex; align-items: center; gap: 0.625rem;
+  opacity: 0;
+  transform: translateX(-16px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+#nav-drawer.open .drawer-header > div:first-child {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 0.5s ease 0.14s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
+}
+#nav-drawer .drawer-header { justify-content: flex-start; }
+
+/* Brand di header menghilang halus saat drawer terbuka */
+#nav a[href="#hero"] {
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), height 0.35s, padding 0.35s;
+}
+html.drawer-open #nav a[href="#hero"] { opacity: 0; transform: translateX(-14px); }
+
+/* ============================================================
+   FINAL v3 — navigasi, search desktop, drawer kanan
+   ============================================================ */
+
+/* Header di atas drawer saat terbuka, supaya tombol X tetap bisa diklik */
+#nav { z-index: 58; }
+html.drawer-open #nav { z-index: 61; }
+
+/* Search desktop: melebar saat fokus, kembali normal saat tidak fokus */
+#nav .header-search {
+  width: 240px; max-width: 100%;
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease, border-color 0.35s ease;
+}
+#nav .header-search:focus-within { width: min(420px, 38vw); }
+
+/* Backdrop semi-transparan untuk sisa layar di luar drawer */
+#drawer-overlay,
+#drawer-overlay.active {
+  background: rgba(2, 6, 23, 0.45) !important;
+  transition: opacity 0.35s ease;
+}
+#drawer-overlay { opacity: 0; pointer-events: none; }
+#drawer-overlay.active { opacity: 1; pointer-events: auto; }
+
+/* Drawer: panel dari kanan (right-0), lebar terbatas, tinggi penuh */
+#nav-drawer {
+  top: 0; right: 0; bottom: 0; left: auto;
+  width: min(320px, 85vw); max-width: none;
+  height: 100dvh; max-height: none;
+  border-radius: 0;
+  border: 0;
+  border-left: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow: -24px 0 60px rgba(15, 23, 42, 0.25);
+  background: rgba(255, 250, 252, 0.98);
+  transform: translateX(100%);
+  opacity: 1;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.45s;
+}
+#nav-drawer.open {
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+}
+.dark #nav-drawer { background: rgba(10, 25, 47, 0.98); border-left-color: rgba(255, 255, 255, 0.08); }
+#nav-drawer .drawer-inner { height: 100%; max-height: none; overflow-y: auto; overscroll-behavior: contain; }
+
+/* Header drawer: sejajar dengan pill header (tinggi 76px), logo di kiri atas */
+#nav-drawer .drawer-header {
+  position: sticky; top: 0;
+  height: 76px; padding: 0 20px;
+  justify-content: flex-start;
+  border-bottom: 1px solid var(--glass-border);
+}
+.drawer-brand {
+  display: flex; align-items: center; gap: 0.625rem;
+  opacity: 0; transform: translateX(-16px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+#nav-drawer.open .drawer-brand {
+  opacity: 1; transform: translateX(0);
+  transition: opacity 0.5s ease 0.14s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
+}
+
+/* Brand di header memudar saat drawer terbuka */
+html.drawer-open #nav a[href="#hero"] { opacity: 0; transform: translateX(-14px); pointer-events: none; }
+
+/* ============================================================
+   FIX v4 — header wrapper tanpa background di semua tier,
+   setiap item tampil sebagai pill sendiri
+   ============================================================ */
+html[data-perf] #nav,
+html[data-perf].dark #nav,
+html[data-perf] #nav.scrolled,
+html[data-perf].dark #nav.scrolled,
+html #nav.scrolled,
+html.dark #nav.scrolled,
+html.dark #nav,
+#nav,
+#nav.scrolled {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Pill item header: fill + border + radius penuh */
+html #nav a[href="#hero"],
+html #nav .header-actions,
+html #nav #menu-btn,
+html #nav .header-search {
+  background: rgba(255, 250, 252, 0.92) !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12) !important;
+}
+html.dark #nav a[href="#hero"],
+html.dark #nav .header-actions,
+html.dark #nav #menu-btn,
+html.dark #nav .header-search {
+  background: rgba(10, 25, 47, 0.9) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+}
+/* Saat drawer terbuka, brand pill ikut memudar */
+html.drawer-open #nav a[href="#hero"] { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+html.drawer-open #nav .header-search { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+/* Saat drawer terbuka, pill aksi (RaiaSpace & tema) memudar agar tidak
+   bertumpuk dengan drawer; hanya tombol X di kanan atas yang tersisa */
+html.drawer-open #nav .header-actions,
+html.drawer-open #nav .header-search {
+  opacity: 0 !important; pointer-events: none !important;
+  transition: opacity 0.3s ease, background 0.35s ease !important;
+}
+
+/* ============================================================
+   FINAL v5 — logo Haiere tanpa border (header, drawer, footer),
+   drawer kembali ke bentuk awal: kartu melayang di bawah header
+   ============================================================ */
+
+/* Logo Haiere tanpa border/kotak: header, drawer, footer */
+#nav .brand-logo-wrap,
+.drawer-brand .brand-logo-wrap,
+.drawer-header .brand-logo-wrap,
+.footer-logo,
+.footer-logo .brand-logo-wrap {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
+#nav .brand-logo-wrap,
+.drawer-brand .brand-logo-wrap,
+.footer-logo { border-radius: 0 !important; overflow: visible !important; }
+#logo-footer, #logo-header, .drawer-brand .logo-img { border: 0 !important; box-shadow: none !important; }
+
+/* Drawer: kartu melayang di bawah header (seperti awal) */
+#nav-drawer {
+  top: 74px; right: 12px; bottom: auto; left: auto;
+  width: min(320px, calc(100vw - 24px)); max-width: none;
+  height: auto; max-height: calc(100dvh - 92px);
+  border-radius: 24px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+  background: rgba(255, 250, 252, 0.97);
+  overflow: hidden;
+  transform: translateX(calc(100% + 24px));
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.45s;
+}
+#nav-drawer.open {
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+}
+.dark #nav-drawer {
+  background: rgba(10, 25, 47, 0.97);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+#nav-drawer .drawer-inner {
+  height: auto; max-height: calc(100dvh - 92px);
+  overflow-y: auto; overscroll-behavior: contain;
+}
+#nav-drawer .drawer-header {
+  position: sticky; top: 0;
+  height: auto; padding: 1.25rem 1.25rem 1rem;
+  justify-content: flex-start;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+/* Logo di atas, HajirStudio di bawahnya, rata kiri */
+.drawer-brand {
+  display: flex; flex-direction: column; align-items: flex-start;
+  gap: 0.6rem;
+}
+
+/* Pill header tetap terlihat saat drawer terbuka (seperti awal) */
+html.drawer-open #nav .header-actions,
+html.drawer-open #nav .header-search {
+  opacity: 1 !important; pointer-events: auto !important;
 }

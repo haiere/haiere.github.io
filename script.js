@@ -1,7 +1,7 @@
 /* script.js: UI behaviour (i18n, theme, drawer, search, filters, docs modal,
    contact form, cookies, scroll effects). Default language: English (en).
    Licensed under the MIT License. See LICENSE.
-   Internal build label: Nova v2026.11.13 (code only). */
+   Internal build label: Nova (code only). */
 
 function whenTailwindReady(cb) {
   if (window.tailwind) return cb();
@@ -353,6 +353,7 @@ function whenTailwindReady(cb) {
     menuBtn.setAttribute('aria-label', getI18nText('close_menu'));
     drawerOverlay.classList.add('active');
     isDrawerOpen = true;
+    document.documentElement.classList.add('drawer-open');
     setBodyScrollLock(true, 'drawer');
     const f = getFocusable(drawer);
     if (f.length) f[0].focus();
@@ -367,6 +368,7 @@ function whenTailwindReady(cb) {
     menuBtn.setAttribute('aria-label', getI18nText('open_menu'));
     drawerOverlay.classList.remove('active');
     isDrawerOpen = false;
+    document.documentElement.classList.remove('drawer-open');
     setBodyScrollLock(false, 'drawer');
     if (drawerLastFocused && typeof drawerLastFocused.focus === 'function') drawerLastFocused.focus();
     else if (menuBtn) menuBtn.focus();

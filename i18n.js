@@ -201,7 +201,7 @@ window.i18n = {
     support_title: 'Dukung Karya Saya',
     support_note: 'Donasi kamu membantu saya terus membuat alat gratis dan eksperimen untuk web terbuka.',
     donate_coffee: 'Coffee',
-    donate_buzz: 'Buzz',
+    donate_suport: 'Support',
 
     /* --- Footer --- */
     footer_copy: '© 2026 Muhaajir · Dibuat dengan sederhana dan penuh perhatian.',
@@ -439,7 +439,7 @@ window.i18n = {
     support_title: 'Support My Work',
     support_note: 'Your donation helps me keep making free tools and experiments for the open web.',
     donate_coffee: 'Coffee',
-    donate_buzz: 'Buzz',
+    donate_suport: 'Support',
 
     /* --- Footer --- */
     footer_copy: '© 2026 Muhaajir · Made simply, with care.',

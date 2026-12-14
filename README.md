@@ -110,7 +110,7 @@ Each card opens the tool in a new tab and has a **How to Use** button. For most 
 - **`/connect`** is the page for getting in touch: email, GitHub, and social channels.
 - **`/support`** lists ways to support the work, from donation links to free options such as sharing the site or starring the repository.
 
-Both pages sit at the root of the site and are linked from the menu, the footer, and the 404 page. The PayPal entry on `/support` stays locked until a real link is added. Details are in [MODERNIZATION.md](MODERNIZATION.md).
+Both pages sit at the root of the site and are linked from the menu, the footer, and the 404 page. The PayPal entry on `/support` stays locked until a real link is added.
 
 ## Motion and performance
 
@@ -360,7 +360,7 @@ Developed by **Hajir Muhaajir**.
 
 <p>
   <a href="https://buymeacoffee.com/hajirstudio"><img src="https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee" /></a>
-  <a href="https://sociabuzz.com/HajirStudio"><img src="https://img.shields.io/badge/Sociabuzz-2563EB?style=for-the-badge" alt="Sociabuzz" /></a>
+  <a href="https://hajir.is-a.dev/suport"><img src="https://img.shields.io/badge/Support-2563EB?style=for-the-badge" alt="Support" /></a>
 </p>
 
 <br />
