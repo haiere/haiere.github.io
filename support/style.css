@@ -1056,6 +1056,102 @@ a.card:not(.is-locked):hover .arrow {
 }
 
 /* ==========================================================================
+   Responsive Breakpoints (Mobile, Tablet, Desktop)
+   Otomatis memanjang penuh jika jumlah kartu ganjil
+   ========================================================================== */
+
+/* Mobile Hero Navigation */
+@media (max-width: 480px) {
+    .nav-actions {
+        inline-size: 100%;
+    }
+
+    .btn-nav {
+        flex: 1 1 auto;
+        justify-content: center;
+        font-size: 0.8rem;
+        padding-inline: 0.9rem;
+    }
+}
+
+/* Tablet & Desktop: 2 Kolom Otomatis */
+@media (min-width: 640px) {
+    .container {
+        inline-size: min(100%, 860px);
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.875rem;
+    }
+
+    /* Otomatis memanjang penuh jika jumlah kartu dalam .grid ganjil */
+    .grid > .card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+
+    /* Pastikan warning banner & helper note tetap rapi dan proporsional */
+    .network-warning {
+        align-items: center;
+        padding-block: 1rem;
+        padding-inline: 1.25rem;
+    }
+}
+
+/* Desktop Lebar: Ruang ekstra untuk alamat wallet + tombol Copy/QR */
+@media (min-width: 1024px) {
+    .container {
+        inline-size: min(100%, 1040px);
+        gap: var(--space-xl);
+    }
+
+    .grid {
+        gap: 1rem;
+    }
+
+    .card {
+        padding-block: 1rem;
+        padding-inline: 1.25rem;
+        min-block-size: 80px;
+    }
+
+    /* Di kartu terakhir yang memanjang penuh, alamat wallet bisa tampil lebih lega */
+    .grid > .crypto-card:last-child:nth-child(odd) .address-text {
+        font-size: 0.84rem;
+    }
+}
+
+/* Penyesuaian Container Query agar tombol Copy & QR nyaman di tablet 2 kolom */
+@container card-grid (max-width: 440px) {
+    .crypto-card {
+        flex-wrap: wrap;
+        padding-block: 0.85rem;
+        padding-inline: 0.95rem;
+    }
+
+    .crypto-card .info {
+        flex: 1 1 calc(100% - 44px - 0.85rem);
+        max-inline-size: calc(100% - 44px - 0.85rem);
+    }
+
+    .crypto-card .action-slot {
+        flex: 0 0 100%;
+        inline-size: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+        padding-block-start: 0.55rem;
+        margin-block-start: 0.2rem;
+        border-block-start: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .crypto-card .btn-action {
+        inline-size: 100%;
+    }
+}
+
+
+/* ==========================================================================
    Accessibility Media Queries
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
