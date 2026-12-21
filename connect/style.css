@@ -430,10 +430,10 @@ body {
     display: block;
     inline-size: 100%;
     font-size: 0.82rem;
+    line-height: 1.4;
     color: rgba(255, 255, 255, 0.9);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    white-space: normal;
+    overflow-wrap: break-word;
 }
 
 .cta-pill {
@@ -561,6 +561,11 @@ body {
 
 .card-email {
     background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+}
+
+.card-patreon {
+    background: linear-gradient(135deg, #18181b 0%, #27272a 100%);
+    border-color: rgba(255, 255, 255, 0.24);
 }
 
 /* ==========================================================================
