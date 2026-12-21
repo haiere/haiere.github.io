@@ -480,11 +480,11 @@ a.card:not(.is-locked):active {
 .desc {
     display: block;
     inline-size: 100%;
-    font-size: 0.83rem;
+    font-size: 0.82rem;
+    line-height: 1.4;
     color: rgba(255, 255, 255, 0.9);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    white-space: normal;
+    overflow-wrap: break-word;
 }
 
 .crypto-card .address-text {
@@ -492,6 +492,9 @@ a.card:not(.is-locked):active {
     font-size: 0.78rem;
     letter-spacing: -0.01em;
     opacity: 0.94;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .arrow {
@@ -681,6 +684,11 @@ a.card:not(.is-locked):hover .arrow {
 .card-saweria .status-tag {
     background: rgba(24, 24, 27, 0.2);
     color: #18181b;
+}
+
+.card-patreon {
+    background: linear-gradient(135deg, #18181b 0%, #27272a 100%);
+    border-color: rgba(255, 255, 255, 0.24);
 }
 
 .card-paypal {
